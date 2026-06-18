@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¤Planik¤</title>
+  <style>
+    :root{
+      --bg1:#f8f7f4;
+      --bg2:#ebe9e4;
+      --panel1:rgba(255,255,255,.66);
+      --panel2:rgba(220,220,225,.34);
+      --line:rgba(255,255,255,.65);
+      --shadow:0 10px 30px rgba(120,120,130,.16);
+      --text:#d7d7da;
+      --text2:#a7abb3;
+      --silver:linear-gradient(135deg,#fefefe 0%,#d7dbe2 18%,#fafafa 35%,#bfc5cf 52%,#ffffff 70%,#c9ced7 88%,#f7f7f7 100%);
+      --red:linear-gradient(135deg,#ff7a7a 0%,#ff3535 45%,#ff8585 100%);
+      --green:linear-gradient(135deg,#8dffb0 0%,#2ecf69 55%,#bbffd0 100%);
+      --blue:linear-gradient(135deg,#8dd4ff 0%,#2f80ff 55%,#d7f0ff 100%);
+      --gold:linear-gradient(135deg,#fff2a0 0%,#e0b73b 35%,#fff4b8 60%,#b98917 100%);
+      --pink:linear-gradient(135deg,#ffd6ea 0%,#ff88bf 45%,#ffe4f1 100%);
+      --danger:linear-gradient(135deg,#ffb2b2 0%,#ff4e4e 45%,#ffcece 100%);
+      --card-radius:22px;
+      --pill-radius:999px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height:100vh;
+      color:#30333a;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.65), transparent 35%),
+        radial-gradient(circle at 80% 30%, rgba(255,210,230,.26), transparent 25%),
+        radial-gradient(circle at 50% 90%, rgba(180,220,255,.18), transparent 30%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+	inset:0;
+      pointer-events:none;
+      background:
+        repeating-radial-gradient(circle at 10% 10%, rgba(255,255,255,.18) 0 2px, transparent 2px 28px),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 1px, transparent 1px 18px),
+        repeating-linear-gradient(-45deg, rgba(255,210,225,.06) 0 1px, transparent 1px 24px);
+      mix-blend-mode:screen;
+      opacity:.65;
+      animation: bgMove 18s linear infinite;
+    }
+
+    @keyframes bgMove{
+      0%{transform:translate3d(0,0,0)}
+      50%{transform:translate3d(10px,-8px,0)}
+      100%{transform:translate3d(0,0,0)}
+    }
+
+    .wrap{
+      width:min(1200px, 94vw);
+      margin:28px auto 40px;
+    }
+
+    .metal{
+      background-size:200% 200% !important;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer{
+      0%{background-position:0% 50%}
+      100%{background-position:200% 50%}
+    }
+
+    .glass{
+      background:linear-gradient(180deg, var(--panel1), var(--panel2));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border:1px solid rgba(255,255,255,.6);
+      box-shadow:var(--shadow);
+    }
+
+    .top{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      padding:18px 22px;
+      border-radius:26px;
+    }
+
+    .title{
+      margin:0 0 4px;
+      font-size:30px;
+      letter-spacing:.08em;
+      font-weight:800;
+      line-height:1;
+      background:var(--silver);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow:0 1px 0 rgba(255,255,255,.55);
+    }
+
+    .subtitle{
+      margin:0;
+      color:#6f7480;
+      font-size:13px;
+    }
+
+    .toolbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      padding:14px;
+      border-radius:24px;
+    }
+
+    .control-group{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    input, textarea, button{
+      font:inherit;
+      border:none;
+      outline:none;
+    }
+
+    .field{
+      min-height:44px;
+      padding:0 14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.72);
+      color:#31343c;
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 4px 14px rgba(140,140,150,.08);
+      transition:.22s ease;
+    }
+
+    .field:focus{
+      transform:translateY(-1px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 8px 24px rgba(100,120,150,.12);
+    }
+
+    .field.long{min-width:240px}
+    .field.mid{min-width:160px}
+    .field.small{min-width:120px}
+    textarea.field{
+      min-height:140px;
+      resize:vertical;
+      padding:12px 14px;
+    }
+
+    .btn{
+      min-height:44px;
+      padding:0 14px;
+      border-radius:16px;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+      box-shadow:0 8px 18px rgba(255,70,70,.20);
+      background:var(--red);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{
+      color:#38404b;
+      background:var(--silver);
+      box-shadow:0 8px 18px rgba(180,180,190,.18);
+    }
+
+    .btn.green{background:var(--green); color:#08361a}
+    .btn.blue{background:var(--blue)}
+    .btn.gold{background:var(--gold); color:#4a3500}
+    .btn.pink{background:var(--pink); color:#6d2450}
+    .btn.danger{background:var(--danger)}
+
+    .panel{
+      border-radius:28px;
+      padding:18px;
+    }
+
+    .sections{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .section{
+      border-radius:24px;
+      padding:14px;
+      transition:.25s ease;
+    }
+
+    .section.drag-over{
+      outline:2px dashed rgba(47,128,255,.5);
+      transform:scale(1.005);
+    }
+
+    .section-head{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(255,255,255,.55);
+    }
+
+    .section-left{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-width:300px;
+      flex:1;
+    }
+
+    .section-title-row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .section-title{
+      font-size:22px;
+      font-weight:800;
+      border-radius:14px;
+      padding:8px 12px;
+      min-width:170px;
+      background:rgba(255,255,255,.55);
+      color:#2f333b;
+    }
+
+    .summary{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      min-height:32px;
+      padding:0 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      border:1px solid rgba(255,255,255,.7);
+      background:rgba(255,255,255,.6);
+      color:#5b6370;
+      white-space:nowrap;
+    }
+
+    .chip .dot{
+      width:10px;height:10px;border-radius:50%;
+      display:inline-block;
+    }
+
+    .dot.red{background:linear-gradient(135deg,#ff8f8f,#ff3232)}
+    .dot.blue{background:linear-gradient(135deg,#8dd4ff,#2f80ff)}
+    .dot.gold{background:linear-gradient(135deg,#fff0a6,#c99a20)}
+    .dot.pink{background:linear-gradient(135deg,#ffd2e5,#ff7eb8)}
+
+    .section-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .icon-btn{
+      width:42px;height:42px;
+      border-radius:14px;
+      display:grid; place-items:center;
+      cursor:pointer;
+      background:var(--silver);
+      color:#36404d;
+      box-shadow:0 8px 16px rgba(180,180,190,.18);
+      transition:.18s ease;
+      font-weight:900;
+    }
+
+    .icon-btn:hover{transform:translateY(-1px)}
+    .icon-btn.danger{background:var(--danger); color:white}
+
+    .section-body{
+      padding-top:12px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      overflow:hidden;
+      transition:max-height .35s ease, opacity .25s ease, transform .25s ease;
+    }
+
+    .section.collapsed .section-body{
+      max-height:0 !important;
+      opacity:0;
+      transform:translateY(-6px);
+      padding-top:0;
+    }
+
+    .section-add{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .words{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:20px;
+    }
+
+    .word{
+      display:grid;
+      grid-template-columns: minmax(200px,1fr) auto auto;
+      gap:10px;
+      align-items:center;
+      padding:10px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.76), rgba(238,239,243,.54));
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow:0 8px 18px rgba(140,145,155,.10);
+      cursor:grab;
+      transition:.2s ease;
+    }
+
+    .word:active{cursor:grabbing}
+    .word.dragging{
+      opacity:.55;
+      transform:scale(.99);
+    }
+
+    .word-main{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      min-width:0;
+    }
+
+    .word-name{
+      width:100%;
+      min-width:0;
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.72);
+      color:#2f333b;
+      font-weight:700;
+    }
+
+    .word-controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .status-btn{
+      width:42px;height:42px;
+      border-radius:14px;
+      font-size:20px;
+      display:grid; place-items:center;
+      cursor:pointer;
+      user-select:none;
+      transition:.18s ease;
+      background:rgba(255,255,255,.68);
+      color:#7b8290;
+      border:1px solid rgba(255,255,255,.8);
+      box-shadow:0 6px 14px rgba(140,145,155,.10);
+    }
+
+    .status-btn:hover{transform:translateY(-1px)}
+    .status-btn.active.plus{
+      background:var(--green);
+      color:#073718;
+    }
+    .status-btn.active.minus{
+      background:var(--danger);
+      color:white;
+    }
+    .status-btn.active.star{
+      background:var(--blue);
+      color:white;
+    }
+    .status-btn.active.gold{
+      background:var(--gold);
+      color:#4a3500;
+    }
+
+    .number-box{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:0 10px 0 12px;
+      min-height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg, rgba(255,228,239,.92), rgba(255,203,226,.68));
+      border:1px solid rgba(255,255,255,.75);
+      min-width:150px;
+      box-shadow:0 6px 14px rgba(255,120,170,.12);
+    }
+
+    .number-mark{
+      font-size:18px;
+      color:#ff57a2;
+      font-weight:900;
+    }
+
+    .number-input{
+      width:120px;
+      background:transparent;
+      color:#8d2d5f;
+      font-weight:800;
+      letter-spacing:.04em;
+    }
+
+    .muted{
+      color:#6e7480;
+      font-size:13px;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:26px;
+      font-size:13px;
+      color:#ff3c3c;
+      letter-spacing:.06em;
+      font-weight:700;
+      text-shadow:0 0 12px rgba(255,60,60,.18);
+    }
+
+    .import-panel{
+      margin-top:16px;
+      padding:16px;
+      border-radius:24px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .hint{
+      font-size:12px;
+      color:#6e7480;
+    }
+
+    @media (max-width: 900px){
+      .word{
+        grid-template-columns:1fr;
+      }
+      .word-controls{
+        justify-content:flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand glass">
+        <h1 class="title metal">¤Planik¤</h1>
+        <p class="subtitle">Минималистичный премиум-планер со словами и разделами</p>
+      </div>
+
+      <div class="toolbar glass">
+        <div class="control-group">
+          <input id="newSectionInput" class="field long" placeholder="Название нового раздела" />
+          <button id="addSectionBtn" class="btn metal">Добавить раздел</button>
+        </div>
+        <div class="control-group">
+          <button id="copyAllBtn" class="btn secondary metal">Копировать всё</button>
+          <button id="toggleImportBtn" class="btn secondary metal">Импорт</button>
+          <button id="clearAllBtn" class="btn danger metal">Очистить всё</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="importPanel" class="import-panel glass" style="display:none;">
+      <div class="muted">Вставь сюда скопированные данные и нажми импорт.</div>
+      <textarea id="importData" class="field" placeholder="Вставь JSON-данные сюда..."></textarea>
+      <div class="control-group">
+        <button id="importBtn" class="btn blue metal">Импортировать данные</button>
+      </div>
+      <div class="hint">Можно переносить все разделы, слова и статусы между устройствами.</div>
+    </div>
+
+    <div class="panel glass">
+      <div class="muted">Разделы в один столбик. Слова можно переносить мышкой между разделами.</div>
+      <div id="sections" class="sections"></div>
+    </div>
+
+    <div class="footer">by starcade†</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "planik_data_v1";
+
+    let state = loadState();
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          if(parsed && Array.isArray(parsed.sections)) return parsed;
+        }
+      }catch(e){}
+      return { sections: [] };
+    }
+
+    function saveState(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function uid(){
+      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+
+    function formatNumber(value){
+      const digits = String(value || "").replace(/\D/g, "");
+      if(!digits) return "";
+      return Number(digits).toLocaleString("ru-RU");
+    }
+
+    function parseNumber(value){
+      const digits = String(value || "").replace(/\D/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function createSection(name){
+      state.sections.push({
+        id: uid(),
+        name: name || "Новый раздел",
+        collapsed: false,
+        words: []
+      });
+      saveState();
+      render();
+    }
+
+    function createWord(sectionId, name){
+      const section = state.sections.find(s => s.id === sectionId);
+      if(!section) return;
+      section.words.push({
+        id: uid(),
+        name: name || "Новое слово",
+        status: "none", // none | plus | minus
+        star: false,
+        gold: false,
+        amount: 0
+      });
+      saveState();
+      render();
+    }
+
+    function deleteSection(sectionId){
+      state.sections = state.sections.filter(s => s.id !== sectionId);
+      saveState();
+      render();
+    }
+
+    function deleteWord(sectionId, wordId){
+      const section = state.sections.find(s => s.id === sectionId);
+      if(!section) return;
+      section.words = section.words.filter(w => w.id !== wordId);
+      saveState();
+      render();
+    }
+
+    function moveWord(wordId, fromSectionId, toSectionId){
+      if(fromSectionId === toSectionId) return;
+      const from = state.sections.find(s => s.id === fromSectionId);
+      const to = state.sections.find(s => s.id === toSectionId);
+      if(!from || !to) return;
+      const idx = from.words.findIndex(w => w.id === wordId);
+      if(idx === -1) return;
+      const [word] = from.words.splice(idx, 1);
+      to.words.push(word);
+      saveState();
+      render();
+    }
+
+    function computeSummary(section){
+      const totalWords = section.words.length;
+      let minusCount = 0;
+      let starCount = 0;
+      let goldCount = 0;
+      let amountSum = 0;
+
+      for(const w of section.words){
+        if(w.status === "minus") minusCount++;
+        if(w.star) starCount++;
+        if(w.gold) goldCount++;
+        amountSum += Number(w.amount || 0);
+      }
+
+      return { totalWords, minusCount, starCount, goldCount, amountSum };
+    }
+
+    function exportAllData(){
+      const data = JSON.stringify(state, null, 2);
+      navigator.clipboard.writeText(data)
+        .then(() => alert("Все данные скопированы в буфер обмена."))
+        .catch(() => alert("Не удалось скопировать. Скопируй вручную из импорта/экспорта."));
+    }
+
+    function importAllData(raw){
+      try{
+        const parsed = JSON.parse(raw);
+        if(!parsed || !Array.isArray(parsed.sections)) throw new Error();
+        state = parsed;
+        saveState();
+        render();
+        alert("Данные импортированы.");
+      }catch(e){
+        alert("Ошибка импорта. Проверь формат данных.");
+      }
+    }
+
+    function clearAll(){
+      if(!confirm("Удалить все разделы и данные?")) return;
+      state = { sections: [] };
+      saveState();
+      render();
+    }
+
+    function render(){
+      saveState();
+      const root = document.getElementById("sections");
+      root.innerHTML = "";
+
+      state.sections.forEach(section => {
+        const summary = computeSummary(section);
+
+        const el = document.createElement("div");
+        el.className = "section glass" + (section.collapsed ? " collapsed" : "");
+        el.dataset.sectionId = section.id;
+
+        el.innerHTML = `
+          <div class="section-head">
+            <div class="section-left">
+              <div class="section-title-row">
+                <input class="section-title" value="${escapeHtml(section.name)}" data-role="section-name" />
+                <button class="icon-btn metal" data-action="toggle-collapse" title="Свернуть/развернуть">${section.collapsed ? "▸" : "▾"}</button>
+                <button class="icon-btn danger metal" data-action="delete-section" title="Удалить раздел">✕</button>
+              </div>
+
+              <div class="summary">
+                <div class="chip"><span>Слов:</span> <strong>${summary.totalWords}</strong></div>
+                <div class="chip"><span class="dot blue"></span><span>✦:</span> <strong>${summary.starCount}</strong></div>
+                <div class="chip"><span class="dot gold"></span><span>⊛:</span> <strong>${summary.goldCount}</strong></div>
+                <div class="chip"><span class="dot red"></span><span>-:</span> <strong>${summary.minusCount}</strong></div>
+                <div class="chip"><span class="dot pink"></span><span>❀:</span> <strong>${formatNumber(summary.amountSum)}</strong></div>
+              </div>
+            </div>
+
+            <div class="section-actions">
+              <input class="field mid" data-role="quick-word-input" placeholder="Добавить слово в раздел" />
+              <button class="btn metal" data-action="add-word">Добавить</button>
+            </div>
+          </div>
+
+          <div class="section-body" style="${section.collapsed ? "max-height:0" : "max-height:3000px"}">
+            <div class="words" data-role="words-list"></div>
+          </div>
+        `;
+
+        const nameInput = el.querySelector('[data-role="section-name"]');
+        nameInput.addEventListener("input", e => {
+          section.name = e.target.value;
+          saveState();
+        });
+
+        el.querySelector('[data-action="delete-section"]').addEventListener("click", () => deleteSection(section.id));
+        el.querySelector('[data-action="toggle-collapse"]').addEventListener("click", () => {
+          section.collapsed = !section.collapsed;
+          saveState();
+          render();
+        });
+
+        const quickInput = el.querySelector('[data-role="quick-word-input"]');
+        el.querySelector('[data-action="add-word"]').addEventListener("click", () => {
+          const value = quickInput.value.trim();
+          if(!value) return;
+          createWord(section.id, value);
+        });
+        quickInput.addEventListener("keydown", e => {
+          if(e.key === "Enter"){
+            const value = quickInput.value.trim();
+            if(!value) return;
+            createWord(section.id, value);
+          }
+        });
+
+        const wordsList = el.querySelector('[data-role="words-list"]');
+
+        section.words.forEach(word => {
+          const wordEl = document.createElement("div");
+          wordEl.className = "word";
+          wordEl.draggable = true;
+          wordEl.dataset.wordId = word.id;
+          wordEl.dataset.fromSectionId = section.id;
+
+          wordEl.innerHTML = `
+            <div class="word-main">
+              <input class="word-name" value="${escapeHtml(word.name)}" />
+            </div>
+
+            <div class="word-controls">
+              <button class="status-btn metal ${word.status === "plus" ? "active plus" : ""}" title="Плюс">+</button>
+              <button class="status-btn metal ${word.status === "minus" ? "active minus" : ""}" title="Минус">-</button>
+              <button class="status-btn metal ${word.star ? "active star" : ""}" title="Синий статус">✦</button>
+              <button class="status-btn metal ${word.gold ? "active gold" : ""}" title="Золотой статус">⊛</button>
+              <div class="number-box">
+                <span class="number-mark">❀</span>
+                <input class="number-input" inputmode="numeric" placeholder="0" value="${word.amount ? formatNumber(word.amount) : ""}" />
+              </div>
+            </div>
+
+            <div class="word-controls">
+              <button class="icon-btn danger metal" title="Удалить слово">✕</button>
+            </div>
+          `;
+
+          const [plusBtn, minusBtn, starBtn, goldBtn] = wordEl.querySelectorAll(".status-btn");
+          const deleteBtn = wordEl.querySelector(".icon-btn.danger");
+          const nameField = wordEl.querySelector(".word-name");
+          const amountField = wordEl.querySelector(".number-input");
+
+          nameField.addEventListener("input", e => {
+            word.name = e.target.value;
+            saveState();
+          });
+
+          plusBtn.addEventListener("click", () => {
+            word.status = word.status === "plus" ? "none" : "plus";
+            saveState();
+            render();
+          });
+
+          minusBtn.addEventListener("click", () => {
+            word.status = word.status === "minus" ? "none" : "minus";
+            saveState();
+            render();
+          });
+
+          starBtn.addEventListener("click", () => {
+            word.star = !word.star;
+            saveState();
+            render();
+          });
+
+          goldBtn.addEventListener("click", () => {
+            word.gold = !word.gold;
+            saveState();
+            render();
+          });
+
+          amountField.addEventListener("input", e => {
+            const raw = e.target.value.replace(/\D/g, "");
+            word.amount = raw ? Number(raw) : 0;
+            e.target.value = raw ? formatNumber(raw) : "";
+            saveState();
+            renderSectionSummaryOnly();
+          });
+
+          deleteBtn.addEventListener("click", () => deleteWord(section.id, word.id));
+
+          wordEl.addEventListener("dragstart", e => {
+            wordEl.classList.add("dragging");
+            e.dataTransfer.setData("text/plain", JSON.stringify({
+              wordId: word.id,
+              fromSectionId: section.id
+            }));
+          });
+
+          wordEl.addEventListener("dragend", () => {
+            wordEl.classList.remove("dragging");
+          });
+
+          wordsList.appendChild(wordEl);
+        });
+
+        el.addEventListener("dragover", e => {
+          e.preventDefault();
+          el.classList.add("drag-over");
+        });
+
+        el.addEventListener("dragleave", () => {
+          el.classList.remove("drag-over");
+        });
+
+        el.addEventListener("drop", e => {
+          e.preventDefault();
+          el.classList.remove("drag-over");
+          try{
+            const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+            moveWord(data.wordId, data.fromSectionId, section.id);
+          }catch(err){}
+        });
+
+        root.appendChild(el);
+      });
+    }
+
+    function renderSectionSummaryOnly(){
+      const active = document.activeElement;
+      const activeWordId = active?.closest?.(".word")?.dataset?.wordId;
+      render();
+      if(activeWordId){
+        const node = [...document.querySelectorAll(".word")].find(w => w.dataset.wordId === activeWordId);
+        const input = node?.querySelector(".number-input");
+        if(input){
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("addSectionBtn").addEventListener("click", () => {
+      const input = document.getElementById("newSectionInput");
+      const value = input.value.trim();
+      if(!value) return;
+      createSection(value);
+      input.value = "";
+    });
+
+    document.getElementById("newSectionInput").addEventListener("keydown", e => {
+      if(e.key === "Enter"){
+        const input = e.target;
+        const value = input.value.trim();
+        if(!value) return;
+        createSection(value);
+        input.value = "";
+      }
+    });
+
+    document.getElementById("copyAllBtn").addEventListener("click", exportAllData);
+    document.getElementById("clearAllBtn").addEventListener("click", clearAll);
+
+    document.getElementById("toggleImportBtn").addEventListener("click", () => {
+      const panel = document.getElementById("importPanel");
+      panel.style.display = panel.style.display === "none" ? "flex" : "none";
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      importAllData(document.getElementById("importData").value.trim());
+    });
+
+    render();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
